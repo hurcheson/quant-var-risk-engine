@@ -14,8 +14,9 @@ from models.latex_report_generator import (
 
 st.set_page_config(page_title="Monte Carlo Portfolio Risk Engine", layout="wide", page_icon="📈")
 
-st.title("Real-Time Portfolio Value-at-Risk (VaR) & Monte Carlo Engine")
-st.caption("Industry Quantitative Risk Management & Forecasting System | Developed by Hurcheson")
+st.title("Monte Carlo Portfolio Risk Prototype")
+st.caption("Educational simulation using synthetic asset prices · Developed by Hurcheson Asante Ofori")
+st.info("All example prices are simulated. This prototype is not a live market feed, investment advice, or a production risk-management system.")
 
 st.sidebar.header("Simulation Parameters")
 portfolio_val = st.sidebar.number_input("Portfolio Value ($)", value=1_000_000, step=50_000, min_value=1_000)
@@ -61,7 +62,7 @@ st.markdown("---")
 
 tab1, tab2, tab3 = st.tabs([
     "Monte Carlo Simulation & Distribution",
-    "Market Data & Portfolio Analytics",
+    "Synthetic Data & Portfolio Analytics",
     "Mathematical Framework & LaTeX"
 ])
 
@@ -86,7 +87,7 @@ with tab1:
     st.plotly_chart(fig_hist, use_container_width=True)
 
 with tab2:
-    st.subheader("Historical Market Prices & Returns Analysis")
+    st.subheader("Simulated Asset Prices & Returns Analysis")
     col_a, col_b = st.columns(2)
     with col_a:
         fig_price = px.line(data_df, title="Synthetic Historical Asset Prices ($)")
@@ -101,13 +102,13 @@ with tab3:
     st.markdown("This section details the stochastic differential equations and risk formulations implemented in the engine.")
 
     st.markdown("### 1. Geometric Brownian Motion (GBM)")
-    st.markdown("Asset price paths are simulated according to the Geometric Brownian Motion stochastic differential equation:")
+    st.markdown("The model uses a portfolio-level lognormal horizon approximation motivated by Geometric Brownian Motion; it does not simulate separate future paths for each asset:")
     st.latex(r"dS_t = \mu S_t dt + \sigma S_t dW_t")
     st.markdown("The discrete exact solution over horizon $T$ is evaluated as:")
     st.latex(get_gbm_latex())
 
     st.markdown("### 2. Value-at-Risk (VaR)")
-    st.markdown("Value-at-Risk quantifies the maximum loss expected over horizon $T$ at confidence level $\\alpha$:")
+    st.markdown("Value-at-Risk estimates the loss quantile over horizon $T$ at confidence level $\\alpha$:")
     st.latex(get_var_latex())
 
     st.markdown("### 3. Conditional Value-at-Risk (CVaR / Expected Shortfall)")
@@ -120,5 +121,6 @@ with tab3:
         st.code(tex_report, language="latex")
 
 st.success("Monte Carlo Portfolio Risk Engine Execution Complete.")
+
 
 
